@@ -21,7 +21,8 @@ console.log("Data berhasil di-hash dan siap diproses ke Smart Contract:", payloa
 const mqtt = require("mqtt");
 const BROKER_URL = "mqtt://broker.hivemq.com";
 
-const TOPIC = "jaliko/smart-air/air/data";
+const TOPIC = process.env.MQTT_TOPIC || "jaliko/air-quality/data";
+
 
 const DEVICE_ID = "esp32-air-001";
 const PUBLISH_INTERVAL_MS = 5000;
